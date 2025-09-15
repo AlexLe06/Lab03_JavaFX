@@ -33,6 +33,8 @@ public class JavaApplication1 extends Application {
         
         Button register = new Button("Register");
         register.setDisable(true);
+        String messageLabel = "Welcome";
+        String errorMessage = "Error: Invalid email or password";
         
         GridPane grid = new GridPane();
         grid.setHgap(10);
@@ -60,6 +62,10 @@ public class JavaApplication1 extends Application {
         PasswordField passwordBox = new PasswordField();
         grid.add(passwordBox, 1, 4);
         
+        Label emptyTxt = new Label("");
+        grid.add(emptyTxt, 0, 6);
+//        emptyTxt.setText(messageLabel);
+        
         EventHandler<KeyEvent> handler = event -> {
             boolean allFilled = !firstNameTextField.getText().trim().isEmpty() 
                     && !lastNameTextField.getText().trim().isEmpty() 
@@ -81,7 +87,6 @@ public class JavaApplication1 extends Application {
             passwordBox.clear();
         });
 
-        
         HBox hbox1 = new HBox(10);
         hbox1.getChildren().add(register);
         hbox1.getChildren().add(clear);
