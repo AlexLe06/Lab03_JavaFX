@@ -1,6 +1,8 @@
 package javaapplication1;
 
+import javafx.event.EventHandler;
 import javafx.application.Application;
+import javafx.event.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -27,6 +30,9 @@ public class JavaApplication1 extends Application {
     public void start(Stage primaryStage) {
         primaryStage.setTitle("User Registration Form");
         BorderPane root = new BorderPane();
+        
+        Button register = new Button("Register");
+        register.setDisable(true);
         
         GridPane grid = new GridPane();
         grid.setHgap(10);
@@ -54,13 +60,18 @@ public class JavaApplication1 extends Application {
         PasswordField passwordBox = new PasswordField();
         grid.add(passwordBox, 1, 4);
         
-        Button register = new Button("Register");
-        if (!firstNameTextField.getText().trim().isEmpty()) {
-            register.setDisable(false);
-        } else {
-            register.setDisable(true);
-        }
-        
+        EventHandler<KeyEvent> handler = event -> {
+            boolean allFilled = !firstNameTextField.getText().trim().isEmpty() 
+                    && !lastNameTextField.getText().trim().isEmpty() 
+                    && !emailTextField.getText().trim().isEmpty() 
+                    && !passwordBox.getText().trim().isEmpty();
+            register.setDisable(!allFilled);
+        };
+               
+        firstNameTextField.setOnKeyReleased(handler);
+        lastNameTextField.setOnKeyReleased(handler);
+        emailTextField.setOnKeyReleased(handler);
+        passwordBox.setOnKeyReleased(handler);
         
         Button clear = new Button("Clear");
         clear.setOnAction(e -> {
@@ -69,6 +80,7 @@ public class JavaApplication1 extends Application {
             emailTextField.clear();
             passwordBox.clear();
         });
+
         
         HBox hbox1 = new HBox(10);
         hbox1.getChildren().add(register);
@@ -79,4 +91,6 @@ public class JavaApplication1 extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+
+  
 }
