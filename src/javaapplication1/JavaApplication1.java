@@ -4,10 +4,13 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 /**
@@ -29,6 +32,7 @@ public class JavaApplication1 extends Application {
         grid.setHgap(10);
         grid.setVgap(10);
         grid.setPadding(new Insets(10, 0, 0, 20));
+        root.setCenter(grid);
         
         Label firstName = new Label("First Name:");
         grid.add(firstName, 0, 1);
@@ -45,9 +49,22 @@ public class JavaApplication1 extends Application {
         TextField emailTextField = new TextField();
         grid.add(emailTextField, 1, 3);
         
-        Label password = new Label("Password:")
+        Label password = new Label("Password:");
+        grid.add(password, 0, 4);
+        PasswordField passwordBox = new PasswordField();
+        grid.add(passwordBox, 1, 4);
         
-        Scene scene = new Scene(grid, 350, 325);
+        Button register = new Button("Register");
+        register.setDisable(true);
+        
+        Button clear = new Button("Clear");
+        
+        HBox hbox1 = new HBox(10);
+        hbox1.getChildren().add(register);
+        hbox1.getChildren().add(clear);
+        grid.add(hbox1, 0, 5);
+        
+        Scene scene = new Scene(root, 350, 325);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
