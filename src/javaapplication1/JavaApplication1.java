@@ -55,9 +55,20 @@ public class JavaApplication1 extends Application {
         grid.add(passwordBox, 1, 4);
         
         Button register = new Button("Register");
-        register.setDisable(true);
+        if (!firstNameTextField.getText().trim().isEmpty()) {
+            register.setDisable(false);
+        } else {
+            register.setDisable(true);
+        }
+        
         
         Button clear = new Button("Clear");
+        clear.setOnAction(e -> {
+            firstNameTextField.clear();
+            lastNameTextField.clear();
+            emailTextField.clear();
+            passwordBox.clear();
+        });
         
         HBox hbox1 = new HBox(10);
         hbox1.getChildren().add(register);
