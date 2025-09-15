@@ -1,9 +1,11 @@
 package javaapplication1;
 
 import javafx.application.Application;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
@@ -24,15 +26,28 @@ public class JavaApplication1 extends Application {
         BorderPane root = new BorderPane();
         
         GridPane grid = new GridPane();
-        grid.setAlignment(Pos.CENTER);
         grid.setHgap(10);
         grid.setVgap(10);
-        grid.setPadding(new Insets());
+        grid.setPadding(new Insets(10, 0, 0, 20));
         
         Label firstName = new Label("First Name:");
-        Label lastName = new Label("First Name:");
+        grid.add(firstName, 0, 1);
+        TextField firstNameTextField = new TextField();
+        grid.add(firstNameTextField, 1, 1);
         
-        Scene scene = new Scene(root, 400, 400);
+        Label lastName = new Label("Last Name:");
+        grid.add(lastName, 0, 2);
+        TextField lastNameTextField = new TextField();
+        grid.add(lastNameTextField, 1, 2);
+        
+        Label email = new Label("Email:");
+        grid.add(email, 0, 3);
+        TextField emailTextField = new TextField();
+        grid.add(emailTextField, 1, 3);
+        
+        Label password = new Label("Password:")
+        
+        Scene scene = new Scene(grid, 350, 325);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
